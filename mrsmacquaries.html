@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mrs Macquarie's Chair - Sydney Harbor Bridge Photography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div id="toggle-switch">
+            <label class="switch">
+                <input type="checkbox" id="mode-switch" aria-label="Toggle Day/Night Mode">
+                <span class="slider round"></span>
+            </label>
+            <span id="mode-text">Day Mode</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="circularquay.html">Circular Quay</a></li>
+                <li><a href="milsonspoint.html">Milsons Point</a></li>
+                <li><a href="observatoryhill.html">Observatory Hill</a></li>
+                <li><a href="mrsmacquaries.html">Mrs Macquarie's Chair</a></li>
+                <li><a href="bradfieldpark.html">Bradfield Park</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="photo-spot">
+            <div class="main-image">
+                <img id="dayImage" src="images/mrsmacquarie-day.jpg" alt="Day View of the Bridge from Circular Quay">
+                <img id="nightImage" src="images/mrsmacquarie-night.jpg" alt="Night View of the Bridge from Circular Quay" style="display: none;">
+            </div>
+            <div class="spot-info">
+                <h2>Mrs Macquarie's Chair</h2>
+                <p>Historic spot in the Royal Botanic Garden with views of the Opera House and bridge.</p>
+                <p>Toggle between day and night views below to see how the bridge looks from Circular Quay during different times of the day.</p>
+
+                <h3>Directions</h3>
+                <p>Follow signs within the Royal Botanic Garden.</p>
+                                
+                <h3>Photography Tips</h3>
+                <p>Great for sunrise shots with the sun rising behind the landmarks.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Sydney Harbour Bridge Photography Guide by Shayaan Salahuddin - 540657760</p>
+    </footer>
+    <!-- JavaScript for carousel navigation and day/night toggle -->
+    <script>
+        let currentIndex = 0;
+        const items = document.querySelectorAll('.carousel-card');
+        const indicators = document.querySelectorAll('.indicator');
+
+        function moveCarousel(direction) {
+            currentIndex += direction;
+            if (currentIndex < 0) currentIndex = items.length - 1;
+            else if (currentIndex >= items.length) currentIndex = 0;
+            updateCarousel();
+        }
+
+        function setSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const offset = -currentIndex * 100;
+            document.querySelector('.carousel-container').style.transform = `translateX(${offset}%)`;
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        // Toggle between day and night mode
+        const modeSwitch = document.getElementById('mode-switch');
+        const dayImage = document.getElementById('dayImage');
+        const nightImage = document.getElementById('nightImage');
+        const modeText = document.getElementById('mode-text');
+
+        modeSwitch.addEventListener('change', function() {
+            if (modeSwitch.checked) {
+                document.body.classList.add('night-mode');
+                document.body.classList.remove('day-mode');
+                dayImage.style.display = 'none';
+                nightImage.style.display = 'block';
+                modeText.textContent = 'Night Mode';
+            } else {
+                document.body.classList.add('day-mode');
+                document.body.classList.remove('night-mode');
+                dayImage.style.display = 'block';
+                nightImage.style.display = 'none';
+                modeText.textContent = 'Day Mode';
+            }
+        });
+    </script>       
+</body>
+</html>
